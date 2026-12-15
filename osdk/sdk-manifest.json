@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-worlds-v1",
+  "ontologyApiName": "networkAwaiAppWorlds",
+  "ontologySha256": "057faf5079fee3eea96854213c743041d05e7b51c430c9b13eec1b389069aa38",
+  "ontologyMetadataSha256": "79993510b232c74c0b3b52db3352bce2175eb27dbbdb108aeb3f3da6892a1b1a",
+  "sdkTreeSha256": "3ca144d54aecbdc0ceb7814f95843f726662ec3806436725f8573e2bd6e25808",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d296fd8a0ae02dc9b914e843cc894ff54aa0d2b6428682bb9ecc73aef7ada322"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "88ce5f36eaa0b5857edf98b5933c4555c03604755bca96f2b2fc40db95f1e69d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8f7ea273d85e6c85282e54aec94e69a0590610b53e898a1f08f6f5d4e23eaa1c"
+    },
+    {
+      "path": "sdk/ontology/actions/activateWorldScene.ts",
+      "sha256": "63754463b48db72ba0ecc5e072ce7c0f38436c9daf169033c64ee1e0c8227042"
+    },
+    {
+      "path": "sdk/ontology/actions/completeMigration.ts",
+      "sha256": "b1928e25d083326e0489dc2bbf711168b6c02bb3ee2eed5b036f1089c0465c87"
+    },
+    {
+      "path": "sdk/ontology/actions/deployAppviewModule.ts",
+      "sha256": "d37d9425c62cf1440650e0fce1575a2427d8d4daf10880b3d0ccfca840dcb119"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecateKotobaComponent.ts",
+      "sha256": "4571e48e6fd71eaba351a616c39932417ae950a962d6b5b5beb87cd9b6d1a58f"
+    },
+    {
+      "path": "sdk/ontology/actions/publishWasmArtifact.ts",
+      "sha256": "33c23525958706f5f72bf6b9258f9288c6e1ad7a3e3de9dce3e45ff81ba46d47"
+    },
+    {
+      "path": "sdk/ontology/actions/registerKotobaComponent.ts",
+      "sha256": "544f1b85c7499a47f93daca5fda8433f3701e5b7f6938176a278bdd7198bb301"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c68037aabd02244ead6bf051779b63ae8f773addb51fad1ad67b45b4a188a65c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "adee810c17e6b467fa3d44c7a5f928dd08e8f985795d8b93d81039f3f0928671"
+    },
+    {
+      "path": "sdk/ontology/objects/AppviewModule.ts",
+      "sha256": "eeb7ab8b5e7627bc73e961ef17c0b4f4d20dba48ed21baaf1f199f90069ba8a6"
+    },
+    {
+      "path": "sdk/ontology/objects/BpmnProcess.ts",
+      "sha256": "d6aba5ed2b8ca11298c497170520ea913c8598cf83118c18d66aaed52a9f848f"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaComponent.ts",
+      "sha256": "d9692de703717d2adae789fc9e137cbe1d551eedea3d568e89bd96eefc428229"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationRecord.ts",
+      "sha256": "ecb0496c07be89c6a77a4c1e01c9d24117a05dcd1e523dce931ed60440ffbd02"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmArtifact.ts",
+      "sha256": "d70c22dc6ee8a400e07e09272ae52c6e25ad0b373a0942d44a8eb3b322288745"
+    },
+    {
+      "path": "sdk/ontology/objects/WorldScene.ts",
+      "sha256": "412272b18455c2ab4c52a3e092601d5b5d505e27e30fe7098ef235d601134ca4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
