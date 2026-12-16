@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { AppviewModule } from './AppviewModule.js';
 import type { WasmArtifact } from './WasmArtifact.js';
-import type { BpmnProcess } from './BpmnProcess.js';
-import type { MigrationRecord } from './MigrationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +18,8 @@ import type {
 
 export namespace WorldScene {
   export type PropertyKeys =
+    | 'activeVersion'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,19 +27,31 @@ export namespace WorldScene {
     | 'governanceStatus'
     | 'isActive'
     | 'lastModified'
-    | 'sceneCljkPath'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sceneEdnPath'
     | 'sceneName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectingMigration: $SingleLinkAccessor<MigrationRecord>;
-    readonly orchestratingProcess: $SingleLinkAccessor<BpmnProcess>;
-    readonly producedArtifacts: WasmArtifact.ObjectSet;
+    readonly appviewModules: AppviewModule.ObjectSet;
+    readonly backingWasmArtifact: $SingleLinkAccessor<WasmArtifact>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActiveVersion'
+     */
+    readonly activeVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +97,15 @@ export namespace WorldScene {
     /**
      *   property status: active
      *
-     *   display name: 'SceneCljkPath'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sceneCljkPath: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface WorldScene extends $ObjectTypeDefinition {
     strictProps: WorldScene.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WorldScene';
-    description: 'A declarative scene definition (EDN or CLJS) that describes a virtual world environment within the app-worlds system.';
+    description: 'A declarative scene definition (EDN or CLJK) that composes appview modules and Kotoba components into a navigable virtual world.';
     displayName: 'World Scene';
     icon: {
       type: 'blueprint';
@@ -150,20 +169,31 @@ export interface WorldScene extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectingMigration: $ObjectMetadata.Link<MigrationRecord, false>;
-      orchestratingProcess: $ObjectMetadata.Link<BpmnProcess, false>;
-      producedArtifacts: $ObjectMetadata.Link<WasmArtifact, true>;
+      appviewModules: $ObjectMetadata.Link<AppviewModule, true>;
+      backingWasmArtifact: $ObjectMetadata.Link<WasmArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActiveVersion'
+       */
+      activeVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +239,15 @@ export interface WorldScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SceneCljkPath'
+       *   display name: 'OntologyVerificationState'
        */
-      sceneCljkPath: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

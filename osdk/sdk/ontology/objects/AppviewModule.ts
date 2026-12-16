@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WasmArtifact } from './WasmArtifact.js';
+import type { WorldScene } from './WorldScene.js';
 import type { KotobaComponent } from './KotobaComponent.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +18,40 @@ import type {
 
 export namespace AppviewModule {
   export type PropertyKeys =
-    | 'buildTarget'
+    | 'bundleSizeBytes'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'deployedAt'
+    | 'deployStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'entryPoint'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDeployed'
     | 'moduleName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostModule: $SingleLinkAccessor<WasmArtifact>;
-    readonly providingComponent: $SingleLinkAccessor<KotobaComponent>;
+    readonly containingWorldScene: $SingleLinkAccessor<WorldScene>;
+    readonly kotobaComponents: KotobaComponent.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTarget'
+     *   display name: 'BundleSizeBytes'
      */
-    readonly buildTarget: $PropType['string'] | undefined;
+    readonly bundleSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +64,12 @@ export namespace AppviewModule {
      *   display name: 'DeployedAt'
      */
     readonly deployedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeployStatus'
+     */
+    readonly deployStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +103,21 @@ export namespace AppviewModule {
     /**
      *   property status: active
      *
-     *   display name: 'IsDeployed'
-     */
-    readonly isDeployed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ModuleName'
      */
     readonly moduleName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface AppviewModule extends $ObjectTypeDefinition {
     strictProps: AppviewModule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AppviewModule';
-    description: 'A deployable frontend module (TypeScript or ClojureScript) that renders world scenes and Kotoba components in the browser.';
+    description: 'A deployable frontend module (TypeScript or ClojureScript) rendered within a World Scene via the appview MCP component.';
     displayName: 'Appview Module';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface AppviewModule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostModule: $ObjectMetadata.Link<WasmArtifact, false>;
-      providingComponent: $ObjectMetadata.Link<KotobaComponent, false>;
+      containingWorldScene: $ObjectMetadata.Link<WorldScene, false>;
+      kotobaComponents: $ObjectMetadata.Link<KotobaComponent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,15 @@ export interface AppviewModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTarget'
+       *   display name: 'BundleSizeBytes'
        */
-      buildTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      bundleSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +206,12 @@ export interface AppviewModule extends $ObjectTypeDefinition {
        *   display name: 'DeployedAt'
        */
       deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeployStatus'
+       */
+      deployStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +245,21 @@ export interface AppviewModule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDeployed'
-       */
-      isDeployed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ModuleName'
        */
       moduleName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

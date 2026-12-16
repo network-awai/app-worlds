@@ -2,7 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { WorldScene } from './WorldScene.js';
-import type { AppviewModule } from './AppviewModule.js';
+import type { KotobaComponent } from './KotobaComponent.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +20,47 @@ import type {
 
 export namespace WasmArtifact {
   export type PropertyKeys =
-    | 'artifactPath'
+    | 'artifactDigest'
     | 'buildTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'provenancePath'
-    | 'publicationPath'
+    | 'ontologyVerificationState'
+    | 'publicationStatus'
+    | 'repositoryAnchorId'
+    | 'sourceLanguage'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly renderingModules: AppviewModule.ObjectSet;
-    readonly sourceScene: $SingleLinkAccessor<WorldScene>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dependedOnByKotobaComponent: $SingleLinkAccessor<KotobaComponent>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly worldScenes: WorldScene.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactPath'
+     *   display name: 'ArtifactDigest'
      */
-    readonly artifactPath: $PropType['string'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'BuildTimestamp'
      */
     readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +94,27 @@ export namespace WasmArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenancePath'
+     *   display name: 'PublicationStatus'
      */
-    readonly provenancePath: $PropType['string'] | undefined;
+    readonly publicationStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publicationPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceLanguage'
+     */
+    readonly sourceLanguage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +157,7 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     strictProps: WasmArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WasmArtifact';
-    description: 'A compiled WebAssembly binary produced from a WorldScene, along with its provenance and publication metadata.';
+    description: 'A compiled WebAssembly binary produced from ClojureScript source, tracked with provenance and publication metadata.';
     displayName: 'WASM Artifact';
     icon: {
       type: 'blueprint';
@@ -148,14 +166,16 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      renderingModules: $ObjectMetadata.Link<AppviewModule, true>;
-      sourceScene: $ObjectMetadata.Link<WorldScene, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dependedOnByKotobaComponent: $ObjectMetadata.Link<KotobaComponent, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      worldScenes: $ObjectMetadata.Link<WorldScene, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +184,21 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactPath'
+       *   display name: 'ArtifactDigest'
        */
-      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'BuildTimestamp'
        */
       buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +232,27 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenancePath'
+       *   display name: 'PublicationStatus'
        */
-      provenancePath: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      publicationPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceLanguage'
+       */
+      sourceLanguage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

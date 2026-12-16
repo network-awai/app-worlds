@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorldScene } from './WorldScene.js';
+import type { MigrationRecord } from './MigrationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,32 @@ import type {
 
 export namespace BpmnProcess {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModified'
-    | 'processName'
-    | 'processPath'
+    | 'isExecutable'
+    | 'lastDeployedAt'
+    | 'ontologyVerificationState'
+    | 'processId'
+    | 'processVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly orchestratedScenes: WorldScene.ObjectSet;
+    readonly migrationRecords: MigrationRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +76,39 @@ export namespace BpmnProcess {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsExecutable'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isExecutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'LastDeployedAt'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly lastDeployedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessPath'
+     *   display name: 'ProcessId'
      */
-    readonly processPath: $PropType['string'] | undefined;
+    readonly processId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcessVersion'
+     */
+    readonly processVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace BpmnProcess {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface BpmnProcess extends $ObjectTypeDefinition {
     strictProps: BpmnProcess.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BpmnProcess';
-    description: 'A Business Process Model and Notation definition that orchestrates world scene lifecycle workflows.';
+    description: 'A Business Process Model and Notation process definition governing the lifecycle of world scenes and artifacts.';
     displayName: 'BPMN Process';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface BpmnProcess extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      orchestratedScenes: $ObjectMetadata.Link<WorldScene, true>;
+      migrationRecords: $ObjectMetadata.Link<MigrationRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +211,39 @@ export interface BpmnProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsExecutable'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isExecutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'LastDeployedAt'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastDeployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessName'
+       *   display name: 'OntologyVerificationState'
        */
-      processName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessPath'
+       *   display name: 'ProcessId'
        */
-      processPath: $PropertyDef<'string', 'nullable', 'single'>;
+      processId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcessVersion'
+       */
+      processVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface BpmnProcess extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BpmnProcess';
     status: 'ACTIVE';

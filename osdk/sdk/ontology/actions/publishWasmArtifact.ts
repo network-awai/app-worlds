@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishWasmArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactPath: {
-      displayName: 'ArtifactPath';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -20,8 +20,14 @@ export namespace publishWasmArtifact {
     buildTimestamp: {
       displayName: 'BuildTimestamp';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,20 +59,26 @@ export namespace publishWasmArtifact {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    provenancePath: {
-      displayName: 'ProvenancePath';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    publicationPath: {
-      displayName: 'PublicationPath';
+    publicationStatus: {
+      displayName: 'PublicationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceLanguage: {
+      displayName: 'SourceLanguage';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +98,14 @@ export namespace publishWasmArtifact {
   };
 
   /**
-   * Marks a WASM artifact as published and records the publication timestamp.
+   * Promotes a WASM artifact from draft to published state, computing and recording the validation digest and setting egress posture.
    */
   export interface Params {
-    readonly artifactPath: ActionParam.PrimitiveType<'string'>;
+    readonly artifactDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly buildTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +117,13 @@ export namespace publishWasmArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provenancePath: ActionParam.PrimitiveType<'string'>;
+    readonly publicationStatus?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publicationPath: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceLanguage: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace publishWasmArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a WASM artifact as published and records the publication timestamp.
+     * Promotes a WASM artifact from draft to published state, computing and recording the validation digest and setting egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishWasmArtifact.Params,
@@ -132,29 +148,31 @@ export namespace publishWasmArtifact {
 }
 
 /**
- * Marks a WASM artifact as published and records the publication timestamp.
+ * Promotes a WASM artifact from draft to published state, computing and recording the validation digest and setting egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactPath
- * @param {ActionParam.PrimitiveType<"timestamp">} [buildTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} artifactDigest
+ * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} provenancePath
- * @param {ActionParam.PrimitiveType<"string">} publicationPath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [publicationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceLanguage
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishWasmArtifact extends ActionDefinition<publishWasmArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishWasmArtifact';
-    description: 'Marks a WASM artifact as published and records the publication timestamp.';
+    description: 'Promotes a WASM artifact from draft to published state, computing and recording the validation digest and setting egress posture.';
     displayName: 'Publish WASM Artifact';
     modifiedEntities: {
       WasmArtifact: {

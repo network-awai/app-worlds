@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateWorldScene {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activeVersion: {
+      displayName: 'ActiveVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,10 +65,16 @@ export namespace activateWorldScene {
       nullable: true;
       type: 'timestamp';
     };
-    sceneCljkPath: {
-      displayName: 'SceneCljkPath';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sceneEdnPath: {
@@ -86,9 +104,13 @@ export namespace activateWorldScene {
   };
 
   /**
-   * Sets a world scene to active status, making it available for rendering.
+   * Sets a world scene as the active production scene, incrementing the active version and recording the activation timestamp.
    */
   export interface Params {
+    readonly activeVersion: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,7 +125,9 @@ export namespace activateWorldScene {
 
     readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sceneCljkPath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sceneEdnPath: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace activateWorldScene {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a world scene to active status, making it available for rendering.
+     * Sets a world scene as the active production scene, incrementing the active version and recording the activation timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateWorldScene.Params,
@@ -132,12 +156,14 @@ export namespace activateWorldScene {
 }
 
 /**
- * Sets a world scene to active status, making it available for rendering.
+ * Sets a world scene as the active production scene, incrementing the active version and recording the activation timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} activeVersion
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,7 +171,8 @@ export namespace activateWorldScene {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
- * @param {ActionParam.PrimitiveType<"string">} sceneCljkPath
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} sceneEdnPath
  * @param {ActionParam.PrimitiveType<"string">} sceneName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace activateWorldScene {
 export interface activateWorldScene extends ActionDefinition<activateWorldScene.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateWorldScene';
-    description: 'Sets a world scene to active status, making it available for rendering.';
+    description: 'Sets a world scene as the active production scene, incrementing the active version and recording the activation timestamp.';
     displayName: 'Activate World Scene';
     modifiedEntities: {
       WorldScene: {

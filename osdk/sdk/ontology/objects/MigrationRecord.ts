@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorldScene } from './WorldScene.js';
+import type { BpmnProcess } from './BpmnProcess.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace MigrationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fromWave'
     | 'governanceStatus'
-    | 'isReversible'
-    | 'migrationEdnPath'
+    | 'isComplete'
     | 'migrationName'
-    | 'migrationOrder'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'toWave'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly affectedScenes: WorldScene.ObjectSet;
+    readonly governingBpmnProcess: $SingleLinkAccessor<BpmnProcess>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +77,21 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FromWave'
+     */
+    readonly fromWave: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsReversible'
+     *   display name: 'IsComplete'
      */
-    readonly isReversible: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MigrationEdnPath'
-     */
-    readonly migrationEdnPath: $PropType['string'] | undefined;
+    readonly isComplete: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +101,21 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MigrationOrder'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly migrationOrder: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ToWave'
+     */
+    readonly toWave: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     strictProps: MigrationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationRecord';
-    description: 'A record of a data or schema migration step tracked in migration.edn for the app-worlds system.';
+    description: 'A record tracking the state and completion of a data or schema migration within the app-worlds system.';
     displayName: 'Migration Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      affectedScenes: $ObjectMetadata.Link<WorldScene, true>;
+      governingBpmnProcess: $ObjectMetadata.Link<BpmnProcess, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +218,21 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FromWave'
+       */
+      fromWave: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsReversible'
+       *   display name: 'IsComplete'
        */
-      isReversible: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MigrationEdnPath'
-       */
-      migrationEdnPath: $PropertyDef<'string', 'nullable', 'single'>;
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +242,21 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MigrationOrder'
+       *   display name: 'OntologyVerificationState'
        */
-      migrationOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ToWave'
+       */
+      toWave: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

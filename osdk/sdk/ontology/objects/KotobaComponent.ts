@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AppviewModule } from './AppviewModule.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +18,7 @@ import type {
 
 export namespace KotobaComponent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,17 +26,26 @@ export namespace KotobaComponent {
     | 'executionMode'
     | 'governanceStatus'
     | 'isDeprecated'
-    | 'registryPath'
-    | 'typeSignature'
+    | 'kotodamaVersion'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'testCoverageRatio'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly consumingModules: AppviewModule.ObjectSet;
+    readonly renderedByAppviewModule: $SingleLinkAccessor<AppviewModule>;
+    readonly wasmArtifacts: WasmArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +91,33 @@ export namespace KotobaComponent {
     /**
      *   property status: active
      *
-     *   display name: 'RegistryPath'
+     *   display name: 'KotodamaVersion'
      */
-    readonly registryPath: $PropType['string'] | undefined;
+    readonly kotodamaVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TypeSignature'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly typeSignature: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestCoverageRatio'
+     */
+    readonly testCoverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +130,6 @@ export namespace KotobaComponent {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +160,7 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
     strictProps: KotobaComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaComponent';
-    description: 'A reusable UI component registered in the Kotoba registry, used to render world scenes in the appview.';
+    description: 'A Kotoba S-form UI component registered in the Kotoba registry for rendering within appview modules.';
     displayName: 'Kotoba Component';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,25 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      consumingModules: $ObjectMetadata.Link<AppviewModule, true>;
+      renderedByAppviewModule: $ObjectMetadata.Link<AppviewModule, false>;
+      wasmArtifacts: $ObjectMetadata.Link<WasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +233,33 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegistryPath'
+       *   display name: 'KotodamaVersion'
        */
-      registryPath: $PropertyDef<'string', 'nullable', 'single'>;
+      kotodamaVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TypeSignature'
+       *   display name: 'OntologyVerificationState'
        */
-      typeSignature: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestCoverageRatio'
+       */
+      testCoverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +272,6 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.KotobaComponent';
     status: 'ACTIVE';
