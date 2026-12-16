@@ -14,8 +14,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AppviewModule,
   BpmnProcess,
+  RepositoryAnchor,
   KotobaComponent,
   MigrationRecord,
+  SekaiShushuDomain,
   WasmArtifact,
   WorldScene,
 } from './ontology/objects.js';

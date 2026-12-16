@@ -2,121 +2,141 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.appworlds.ontology
+(ontology network.awai.appworldsontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-worlds")
-  (:iri-base "https://itonami.cloud/ns/app-worlds#")
+  (:iri-base "https://itonami.cloud/ns/app-worlds-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :app-worlds/WorldScene
+  (class :app-worlds-ontology/WasmArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:app-worlds/DomainGovernedArtifact])
-    (:primary-key :app-worlds/entityId)
-    (:required [:app-worlds/entityId :app-worlds/sceneName :app-worlds/sceneEdnPath :app-worlds/sceneCljkPath :app-worlds/isActive :app-worlds/lastModified])
-    (:invariant "A WorldSceneS must reference exactly one WasmArtifactS and must not be both active and archived.")
-    (:meaning "S-form scene descriptor"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-worlds-ontology/entityId)
+    (:required [:app-worlds-ontology/entityId :app-worlds-ontology/artifactDigest :app-worlds-ontology/sourceLanguage :app-worlds-ontology/buildTimestamp :app-worlds-ontology/publicationStatus])
+    (:invariant "A WasmArtifact must have a non-empty artifactDigest and a validationDigest before its publicationStatus may transition to published.")
+    (:meaning "governed-artifact"))
 
-  (class :app-worlds/WasmArtifact
+  (class :app-worlds-ontology/WorldScene
     (:extends [:kotoba/Resource])
-    (:implements [:app-worlds/DomainGovernedArtifact])
-    (:primary-key :app-worlds/entityId)
-    (:required [:app-worlds/entityId :app-worlds/artifactPath :app-worlds/provenancePath :app-worlds/publicationPath :app-worlds/buildTimestamp :app-worlds/isPublished])
-    (:invariant "A WasmArtifactS must have a non-null buildTimestamp and its provenancePath must resolve to an existing EDN file.")
-    (:meaning "S-form compiled artifact"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-worlds-ontology/entityId)
+    (:required [:app-worlds-ontology/entityId :app-worlds-ontology/sceneName :app-worlds-ontology/sceneEdnPath :app-worlds-ontology/activeVersion :app-worlds-ontology/lastModified :app-worlds-ontology/isActive])
+    (:invariant "A WorldScene must reference at least one AppviewModule via worldSceneContainsAppviewModule, and all referenced modules must have deployStatu")
+    (:meaning "scene-aggregate"))
 
-  (class :app-worlds/KotobaComponent
+  (class :app-worlds-ontology/AppviewModule
     (:extends [:kotoba/Resource])
-    (:implements [:app-worlds/DomainGovernedArtifact])
-    (:primary-key :app-worlds/entityId)
-    (:required [:app-worlds/entityId :app-worlds/componentName :app-worlds/registryPath :app-worlds/typeSignature :app-worlds/version :app-worlds/isDeprecated])
-    (:invariant "A KotobaComponentS must have a unique componentName and a valid semver version string.")
-    (:meaning "S-form component registry entry"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-worlds-ontology/entityId)
+    (:required [:app-worlds-ontology/entityId :app-worlds-ontology/moduleName :app-worlds-ontology/entryPoint :app-worlds-ontology/bundleSizeBytes :app-worlds-ontology/deployStatus :app-worlds-ontology/deployedAt])
+    (:invariant "A KotobaComponent with isDeprecated set to true must not be referenced by any AppviewModule that has a deployStatus of deployed.")
+    (:meaning "registry-entry"))
 
-  (class :app-worlds/AppviewModule
+  (class :app-worlds-ontology/KotobaComponent
     (:extends [:kotoba/Resource])
-    (:implements [:app-worlds/DomainGovernedArtifact])
-    (:primary-key :app-worlds/entityId)
-    (:required [:app-worlds/entityId :app-worlds/moduleName :app-worlds/entryPoint :app-worlds/buildTarget :app-worlds/deployedAt :app-worlds/isDeployed])
-    (:invariant "An AppviewModuleS must specify a buildTarget and its entryPoint must exist within the module root.")
-    (:meaning "S-form deployable module descriptor"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-worlds-ontology/entityId)
+    (:required [:app-worlds-ontology/entityId :app-worlds-ontology/componentName :app-worlds-ontology/kotodamaVersion :app-worlds-ontology/isDeprecated :app-worlds-ontology/registeredAt :app-worlds-ontology/testCoverageRatio])
+    (:invariant "A MigrationRecord's toWave must be exactly one greater than its fromWave, and isComplete must be false until completedAt is set.")
+    (:meaning "migration-gate"))
 
-  (class :app-worlds/MigrationRecord
+  (class :app-worlds-ontology/BpmnProcess
     (:extends [:kotoba/Resource])
-    (:implements [:app-worlds/DomainGovernedArtifact])
-    (:primary-key :app-worlds/entityId)
-    (:required [:app-worlds/entityId :app-worlds/migrationName :app-worlds/migrationEdnPath :app-worlds/completedAt :app-worlds/isReversible :app-worlds/migrationOrder])
-    (:invariant "A MigrationRecordS must have a positive migrationOrder and no two records may share the same migrationOrder.")
-    (:meaning "S-form migration step record"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-worlds-ontology/entityId)
+    (:required [:app-worlds-ontology/entityId :app-worlds-ontology/processId :app-worlds-ontology/processVersion :app-worlds-ontology/isExecutable :app-worlds-ontology/lastDeployedAt])
+    (:invariant "A BpmnProcess with isExecutable set to false must have no MigrationRecord linked via bpmnProcessGovernsMigrationRecord with isComplete set t")
+    (:meaning "process-controller"))
 
-  (class :app-worlds/BpmnProcess
+  (class :app-worlds-ontology/MigrationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:app-worlds/DomainGovernedArtifact])
-    (:primary-key :app-worlds/entityId)
-    (:required [:app-worlds/entityId :app-worlds/processName :app-worlds/processPath :app-worlds/version :app-worlds/isActive :app-worlds/lastModified])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-worlds-ontology/entityId)
+    (:required [:app-worlds-ontology/entityId :app-worlds-ontology/migrationName :app-worlds-ontology/fromWave :app-worlds-ontology/toWave :app-worlds-ontology/isComplete :app-worlds-ontology/completedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Business Process Model and Notation definition that orchestrates world scene lifecycle workflows."))
+    (:meaning "A record tracking the state and completion of a data or schema migration within the app-worlds system."))
 
-  (relation :app-worlds/worldSceneProducesWasm
-    (:from :app-worlds/WorldScene)
-    (:to :app-worlds/WasmArtifact)
-    (:foreign-key :app-worlds/entityId))
+  (relation :app-worlds-ontology/worldSceneContainsAppviewModule
+    (:from :app-worlds-ontology/WorldScene)
+    (:to :app-worlds-ontology/AppviewModule)
+    (:foreign-key :app-worlds-ontology/entityId))
 
-  (relation :app-worlds/wasmArtifactRendersIn
-    (:from :app-worlds/WasmArtifact)
-    (:to :app-worlds/AppviewModule)
-    (:foreign-key :app-worlds/entityId))
+  (relation :app-worlds-ontology/appviewModuleRendersKotobaComponent
+    (:from :app-worlds-ontology/AppviewModule)
+    (:to :app-worlds-ontology/KotobaComponent)
+    (:foreign-key :app-worlds-ontology/entityId))
 
-  (relation :app-worlds/kotobaComponentUsedBy
-    (:from :app-worlds/KotobaComponent)
-    (:to :app-worlds/AppviewModule)
-    (:foreign-key :app-worlds/entityId))
+  (relation :app-worlds-ontology/wasmArtifactBacksWorldScene
+    (:from :app-worlds-ontology/WasmArtifact)
+    (:to :app-worlds-ontology/WorldScene)
+    (:foreign-key :app-worlds-ontology/entityId))
 
-  (relation :app-worlds/bpmnProcessOrchestrates
-    (:from :app-worlds/BpmnProcess)
-    (:to :app-worlds/WorldScene)
-    (:foreign-key :app-worlds/entityId))
+  (relation :app-worlds-ontology/bpmnProcessGovernsMigrationRecord
+    (:from :app-worlds-ontology/BpmnProcess)
+    (:to :app-worlds-ontology/MigrationRecord)
+    (:foreign-key :app-worlds-ontology/entityId))
 
-  (relation :app-worlds/migrationRecordAffects
-    (:from :app-worlds/MigrationRecord)
-    (:to :app-worlds/WorldScene)
-    (:foreign-key :app-worlds/entityId))
+  (relation :app-worlds-ontology/kotobaComponentDependsOnWasmArtifact
+    (:from :app-worlds-ontology/KotobaComponent)
+    (:to :app-worlds-ontology/WasmArtifact)
+    (:foreign-key :app-worlds-ontology/entityId))
 
-  (action :app-worlds/publish-wasm-artifact
-    (:target :app-worlds/WasmArtifact)
+  (cross-relation :app-worlds-ontology/appWorldsOntologyToRepositoryAnchor
+    (:from :app-worlds-ontology/WasmArtifact)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :app-worlds-ontology/repositoryAnchorId))
+
+  (cross-relation :app-worlds-ontology/appWorldsOntologyToCanonicalParent
+    (:from :app-worlds-ontology/WasmArtifact)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :app-worlds-ontology/canonicalTargetId))
+
+  (action :app-worlds-ontology/publish-wasm-artifact
+    (:target :app-worlds-ontology/WasmArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a WASM artifact as published and records the publication timestamp."))
+    (:meaning "Promotes a WASM artifact from draft to published state, computing and recording the validation digest and setting egress posture."))
 
-  (action :app-worlds/activate-world-scene
-    (:target :app-worlds/WorldScene)
+  (action :app-worlds-ontology/activate-world-scene
+    (:target :app-worlds-ontology/WorldScene)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets a world scene to active status, making it available for rendering."))
+    (:meaning "Sets a world scene as the active production scene, incrementing the active version and recording the activation timestamp."))
 
-  (action :app-worlds/register-kotoba-component
-    (:target :app-worlds/KotobaComponent)
+  (action :app-worlds-ontology/deploy-appview-module
+    (:target :app-worlds-ontology/AppviewModule)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new Kotoba UI component in the registry with its type signature."))
+    (:meaning "Triggers deployment of an appview module to the target environment, updating deploy status and recording the deployment timestamp."))
 
-  (action :app-worlds/deploy-appview-module
-    (:target :app-worlds/AppviewModule)
+  (action :app-worlds-ontology/register-kotoba-component
+    (:target :app-worlds-ontology/KotobaComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an appview module as deployed and records the deployment timestamp."))
+    (:meaning "Registers a new Kotoba S-form component in the registry with its kotodama version and initial test coverage metrics."))
 
-  (action :app-worlds/complete-migration
-    (:target :app-worlds/MigrationRecord)
+  (action :app-worlds-ontology/complete-migration
+    (:target :app-worlds-ontology/MigrationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records the completion of a migration step and stamps the completion timestamp."))
+    (:meaning "Marks a migration record as fully applied, recording the completion timestamp and advancing the wave state."))
 
-  (action :app-worlds/deprecate-kotoba-component
-    (:target :app-worlds/KotobaComponent)
+  (action :app-worlds-ontology/deprecate-kotoba-component
+    (:target :app-worlds-ontology/KotobaComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Flags a Kotoba component as deprecated to prevent new usage."))
+    (:meaning "Flags a Kotoba component as deprecated, preventing new registrations from referencing it while preserving existing bindings."))
 
 )
